@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Báo Cáo Chiến Lược: Xăng Dầu Nam Định 2025-2030</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Custom Config & Palette -->
+    <!-- Chosen Palette: "Industrial Warmth" - Stone background, Slate text, Blue (Trust/Corp) and Amber (Energy/Fuel) accents. -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        corp: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            600: '#0284c7', // Primary Blue
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        },
+                        energy: {
+                            500: '#f59e0b', // Amber for fuel/energy highlight
+                            600: '#d97706',
+                        },
+                        stone: {
+                            50: '#fafaf9', // Main BG
+                            100: '#f5f5f4',
+                            200: '#e7e5e4',
+                            800: '#292524',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Chart Container Styling Rules */
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 100%;
+            height: 300px; /* Base height for mobile */
+            margin: 0 auto;
+        }
+
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px; /* Tablet */
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .chart-container {
+                height: 400px; /* Desktop */
+            }
+        }
+        
+        .tab-active {
+            border-bottom: 3px solid #0284c7; /* corp-600 */
+            color: #0c4a6e; /* corp-900 */
+            font-weight: 700;
+        }
+        
+        .tab-inactive {
+            border-bottom: 3px solid transparent;
+            color: #78716c; /* stone-500 */
+        }
+        
+        .timeline-line {
+            position: absolute;
+            left: 24px;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background-color: #e7e5e4;
+            z-index: 0;
+        }
+    </style>
+</head>
+<body class="bg-stone-50 text-stone-800 antialiased selection:bg-corp-100 selection:text-corp-900">
+
+    <!-- Application Structure Plan:
+         1. Header: Report Context & Quick Stats.
+         2. Macro View: Charts showing *why* Nam Dinh is the target (Growth data).
+         3. Strategy Center (Interactive Hub): 
+            - Left col: Navigation/Context.
+            - Right col: Dynamic content switching between "Industrial B2B" and "Infrastructure".
+         4. Competitive Intelligence: SWOT interactive grid.
+         5. Roadmap: Interactive Timeline.
+         
+         Rationale: This structure moves from "Why" (Data) to "What/Where" (Strategy) to "How" (Roadmap), mirroring a logical investment pitch flow.
+    -->
+
+    <!-- Visualization & Content Choices:
+         1. GRDP/IIP Bar Chart: Goal -> Inform. Shows the massive growth spike. Interactive tooltips.
+         2. Economic Structure Doughnut: Goal -> Inform. Highlights the 50% Industry target -> Diesel demand.
+         3. Industrial Zone Selector: Goal -> Organize. Users click a KCN name to see key tenants & fuel needs (text updates).
+         4. Roadmap Stepper: Goal -> Change/Process. Steps update detailed text below.
+         
+         CONFIRMATION: NO SVG graphics used. NO Mermaid JS used.
+    -->
+
+    <!-- Header -->
+    <header class="bg-white shadow-sm border-b border-stone-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <div>
+                <h1 class="text-xl md:text-2xl font-bold text-corp-900 flex items-center gap-2">
+                    <span class="text-3xl">⛽</span> Chiến Lược Xăng Dầu Nam Định
+                </h1>
+                <p class="text-sm text-stone-500 hidden sm:block">Phân tích & Kế hoạch 2025-2030 | Đơn vị: Công ty CP Xăng dầu Dầu khí Ninh Bình</p>
+            </div>
+            <div class="text-right">
+                <span class="bg-energy-100 text-energy-600 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide">Báo Cáo Mới Q1/2025</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
+
+        <!-- SECTION 1: KEY HIGHLIGHTS (DATA DRIVEN) -->
+        <section id="highlights" class="animate-fade-in-up">
+            <div class="mb-6">
+                <h2 class="text-2xl font-bold text-corp-900 border-l-4 border-energy-500 pl-3">1. Tổng Quan & Động Lực Tăng Trưởng</h2>
+                <p class="mt-2 text-stone-600 max-w-3xl">
+                    Nam Định đang bước vào giai đoạn "Vàng" với các chỉ số kinh tế đột phá. Phần này cung cấp dữ liệu nền tảng chứng minh nhu cầu năng lượng đang bùng nổ, đặc biệt là trong lĩnh vực công nghiệp và xây dựng.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Chart 1: Growth Metrics -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-stone-200">
+                    <h3 class="text-lg font-semibold text-stone-800 mb-4 flex items-center justify-between">
+                        Tăng Trưởng Đột Phá Q1/2025
+                        <span class="text-xs text-stone-400 font-normal">Đơn vị: %</span>
+                    </h3>
+                    <div class="chart-container">
+                        <canvas id="growthChart"></canvas>
+                    </div>
+                    <div class="mt-4 p-3 bg-blue-50 rounded-lg border border-blue-100 text-sm text-blue-800">
+                        <strong>Insight:</strong> Nam Định dẫn đầu vùng ĐBSH với GRDP +11.86%. Ngành "thâm dụng nhiên liệu" (CN-XD) tăng tới 17.44%, báo hiệu nhu cầu dầu Diesel tăng vọt.
+                    </div>
+                </div>
+
+                <!-- Chart 2: Economic Structure -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-stone-200">
+                    <h3 class="text-lg font-semibold text-stone-800 mb-4">Mục Tiêu Cơ Cấu Kinh Tế 2030</h3>
+                    <div class="flex flex-col md:flex-row items-center gap-6">
+                        <div class="chart-container w-full md:w-1/2">
+                            <canvas id="structureChart"></canvas>
+                        </div>
+                        <div class="w-full md:w-1/2 space-y-4">
+                            <div class="p-4 bg-stone-50 rounded-lg border-l-4 border-corp-600">
+                                <h4 class="font-bold text-corp-900">Chiến Lược "Thâm Dụng Nhiên Liệu"</h4>
+                                <p class="text-sm text-stone-600 mt-1">
+                                    Quy hoạch tỉnh chuyển dịch mạnh sang Công nghiệp - Xây dựng (mục tiêu 50%). Khác với kinh tế dịch vụ, mô hình này tiêu thụ lượng lớn nhiên liệu cho máy móc và vận tải.
+                                </p>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2">
+                                <div class="bg-stone-100 p-3 rounded text-center">
+                                    <div class="text-2xl font-bold text-corp-600">775</div>
+                                    <div class="text-xs text-stone-500 uppercase">Nghìn tỷ Vốn Đầu Tư</div>
+                                </div>
+                                <div class="bg-stone-100 p-3 rounded text-center">
+                                    <div class="text-2xl font-bold text-corp-600">Top 1</div>
+                                    <div class="text-xs text-stone-500 uppercase">Tăng trưởng Vùng ĐBSH</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: STRATEGIC FOCUS (INTERACTIVE TABS) -->
+        <section id="strategy" class="scroll-mt-20">
+            <div class="mb-6">
+                <h2 class="text-2xl font-bold text-corp-900 border-l-4 border-energy-500 pl-3">2. Trọng Tâm Chiến Lược: "Đón Đầu Quy Hoạch"</h2>
+                <p class="mt-2 text-stone-600">
+                    Chúng ta không chỉ bán xăng dầu, mà bán giải pháp năng lượng cho sự phát triển hạ tầng. Hãy khám phá hai mũi nhọn chiến lược bên dưới.
+                </p>
+            </div>
+
+            <!-- Tabs Navigation -->
+            <div class="flex border-b border-stone-200 mb-6">
+                <button onclick="switchTab('industrial')" id="tab-industrial" class="tab-active px-6 py-3 text-sm sm:text-base transition-colors focus:outline-none">
+                    🏭 Phân Khúc KCN (B2B)
+                </button>
+                <button onclick="switchTab('transport')" id="tab-transport" class="tab-inactive px-6 py-3 text-sm sm:text-base transition-colors focus:outline-none">
+                    🚛 Hạ Tầng & Giao Thông
+                </button>
+            </div>
+
+            <!-- Tab Content: Industrial -->
+            <div id="content-industrial" class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- List of KCNs -->
+                <div class="lg:col-span-1 space-y-3">
+                    <p class="text-sm text-stone-500 font-semibold uppercase mb-2">Chọn Khu Công Nghiệp:</p>
+                    <button onclick="updateKCN('hoa-xa')" class="w-full text-left p-4 rounded-lg border border-stone-200 hover:border-corp-600 hover:bg-white bg-stone-50 transition-all group focus:ring-2 focus:ring-corp-600 ring-offset-1">
+                        <div class="font-bold text-corp-900 group-hover:text-corp-600">KCN Hòa Xá</div>
+                        <div class="text-xs text-stone-500">Hiện hữu • Lấp đầy 100%</div>
+                    </button>
+                    <button onclick="updateKCN('bao-minh')" class="w-full text-left p-4 rounded-lg border border-stone-200 hover:border-corp-600 hover:bg-white bg-stone-50 transition-all group focus:ring-2 focus:ring-corp-600 ring-offset-1">
+                        <div class="font-bold text-corp-900 group-hover:text-corp-600">KCN Bảo Minh</div>
+                        <div class="text-xs text-stone-500">Trọng điểm FDI • Dệt may/Điện tử</div>
+                    </button>
+                    <button onclick="updateKCN('rang-dong')" class="w-full text-left p-4 rounded-lg border border-stone-200 hover:border-corp-600 hover:bg-white bg-stone-50 transition-all group focus:ring-2 focus:ring-corp-600 ring-offset-1">
+                        <div class="font-bold text-corp-900 group-hover:text-corp-600">KCN Rạng Đông</div>
+                        <div class="text-xs text-energy-600 font-bold">⭐ Mới & Lớn Nhất (2.200ha)</div>
+                    </button>
+                    <button onclick="updateKCN('my-thuan')" class="w-full text-left p-4 rounded-lg border border-stone-200 hover:border-corp-600 hover:bg-white bg-stone-50 transition-all group focus:ring-2 focus:ring-corp-600 ring-offset-1">
+                        <div class="font-bold text-corp-900 group-hover:text-corp-600">KCN Mỹ Thuận</div>
+                        <div class="text-xs text-stone-500">Đang hoàn thiện hạ tầng</div>
+                    </button>
+                </div>
+
+                <!-- Detail View -->
+                <div class="lg:col-span-2">
+                    <div class="bg-white rounded-xl shadow-lg border border-stone-100 overflow-hidden h-full flex flex-col relative">
+                        <!-- Header Background -->
+                        <div class="h-24 bg-gradient-to-r from-corp-900 to-corp-600 w-full absolute top-0 left-0"></div>
+                        
+                        <div class="p-8 relative z-10 pt-12">
+                            <div class="bg-white rounded-lg shadow-sm p-6 border border-stone-100 mt-4">
+                                <h3 id="kcn-title" class="text-2xl font-bold text-corp-900 mb-2">KCN Hòa Xá</h3>
+                                <span id="kcn-status" class="inline-block px-3 py-1 bg-green-100 text-green-700 rounded-full text-xs font-bold mb-4">Trạng thái: Lấp đầy 100%</span>
+                                
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
+                                    <div>
+                                        <h4 class="text-sm font-semibold text-stone-400 uppercase tracking-wider mb-2">Khách hàng mục tiêu (Key Accounts)</h4>
+                                        <ul id="kcn-clients" class="space-y-2 text-stone-700">
+                                            <li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-corp-600"></span>Youngone (Dệt may)</li>
+                                            <li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-corp-600"></span>Tasco (Cơ khí)</li>
+                                            <li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-corp-600"></span>TCE Vina Denim</li>
+                                        </ul>
+                                    </div>
+                                    <div>
+                                        <h4 class="text-sm font-semibold text-stone-400 uppercase tracking-wider mb-2">Sản phẩm & Chiến lược</h4>
+                                        <div class="bg-stone-50 p-4 rounded border border-stone-200">
+                                            <p class="font-bold text-stone-800 mb-1">Sản phẩm chủ lực:</p>
+                                            <p id="kcn-product" class="text-energy-600 font-bold text-lg mb-2">Diesel & Xăng</p>
+                                            <p id="kcn-strategy" class="text-sm text-stone-600">
+                                                Cung cấp cho đội xe tải vận chuyển nguyên liệu và máy phát điện dự phòng.
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab Content: Transport -->
+            <div id="content-transport" class="hidden">
+                <div class="bg-white rounded-xl p-8 border border-stone-200 shadow-sm">
+                    <div class="mb-6">
+                        <h3 class="text-xl font-bold text-corp-900">Chiến Lược: "Bám Theo Dòng Chảy"</h3>
+                        <p class="text-stone-600">
+                            Xác định các vị trí đất vàng tại các nút giao thông quan trọng *trước* khi đường hoàn thành.
+                        </p>
+                    </div>
+
+                    <div class="space-y-6">
+                        <!-- Route 1 -->
+                        <div class="flex flex-col sm:flex-row gap-4 p-4 border rounded-lg hover:shadow-md transition-shadow bg-stone-50 border-stone-200">
+                            <div class="sm:w-16 sm:h-16 bg-blue-100 rounded-full flex items-center justify-center text-2xl flex-shrink-0">🌊</div>
+                            <div>
+                                <h4 class="font-bold text-lg text-corp-900">Tuyến Đường Bộ Ven Biển (65.5km)</h4>
+                                <p class="text-sm text-stone-600 mt-1">Kết nối du lịch và vận tải biển liên tỉnh (Thái Bình - Nam Định - Ninh Bình).</p>
+                                <div class="mt-3 flex gap-2">
+                                    <span class="px-2 py-1 bg-white border border-stone-200 text-xs rounded text-stone-500 font-mono">Hành động:</span>
+                                    <span class="px-2 py-1 bg-energy-100 text-energy-700 text-xs rounded font-bold">Săn quỹ đất nút giao</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Route 2 -->
+                        <div class="flex flex-col sm:flex-row gap-4 p-4 border rounded-lg hover:shadow-md transition-shadow bg-stone-50 border-stone-200">
+                            <div class="sm:w-16 sm:h-16 bg-blue-100 rounded-full flex items-center justify-center text-2xl flex-shrink-0">🛣️</div>
+                            <div>
+                                <h4 class="font-bold text-lg text-corp-900">Trục Phát Triển Nối Vùng Kinh Tế Biển (46km)</h4>
+                                <p class="text-sm text-stone-600 mt-1">Trục xương sống mới, kết nối cao tốc Cầu Giẽ - Ninh Bình với khu vực kinh tế biển.</p>
+                                <div class="mt-3 flex gap-2">
+                                    <span class="px-2 py-1 bg-white border border-stone-200 text-xs rounded text-stone-500 font-mono">Hành động:</span>
+                                    <span class="px-2 py-1 bg-energy-100 text-energy-700 text-xs rounded font-bold">Mở trạm dừng nghỉ phức hợp</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Route 3 -->
+                        <div class="flex flex-col sm:flex-row gap-4 p-4 border rounded-lg hover:shadow-md transition-shadow bg-stone-50 border-stone-200">
+                            <div class="sm:w-16 sm:h-16 bg-blue-100 rounded-full flex items-center justify-center text-2xl flex-shrink-0">🌉</div>
+                            <div>
+                                <h4 class="font-bold text-lg text-corp-900">Cầu Đống Cao & Cầu Vượt Sông Đáy</h4>
+                                <p class="text-sm text-stone-600 mt-1">Phá vỡ thế độc đạo, tạo luồng vận tải mới đi Ninh Bình.</p>
+                                <div class="mt-3 flex gap-2">
+                                    <span class="px-2 py-1 bg-white border border-stone-200 text-xs rounded text-stone-500 font-mono">Hành động:</span>
+                                    <span class="px-2 py-1 bg-energy-100 text-energy-700 text-xs rounded font-bold">Đón đầu luồng xe container</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 3: COMPETITIVE LANDSCAPE & SWOT -->
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <!-- Competitors -->
+            <div>
+                <h2 class="text-2xl font-bold text-corp-900 border-l-4 border-energy-500 pl-3 mb-6">3. Bối Cảnh Cạnh Tranh</h2>
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-stone-200 h-full">
+                    <p class="text-stone-600 mb-6">
+                        Thị trường có sự phân hóa rõ rệt. Petrolimex và PVOIL thống trị bán lẻ, nhưng cơ hội nằm ở sự linh hoạt và tiếp cận B2B.
+                    </p>
+                    <div class="space-y-4">
+                        <div class="p-4 border border-stone-200 rounded-lg">
+                            <div class="flex justify-between items-center mb-2">
+                                <h4 class="font-bold text-corp-800">PVOIL Nam Định</h4>
+                                <span class="text-xs bg-stone-100 px-2 py-1 rounded">Thách thức lớn</span>
+                            </div>
+                            <p class="text-sm text-stone-600">~20 cửa hàng trực thuộc. Mạng lưới rộng. Tuy nhiên, dư địa cho dịch vụ B2B chuyên sâu vẫn còn.</p>
+                        </div>
+                        <div class="p-4 border border-stone-200 rounded-lg">
+                            <div class="flex justify-between items-center mb-2">
+                                <h4 class="font-bold text-blue-800">Petrolimex</h4>
+                                <span class="text-xs bg-green-100 text-green-700 px-2 py-1 rounded">Cơ hội ngách</span>
+                            </div>
+                            <p class="text-sm text-stone-600">Đang tái cơ cấu, giảm đầu mối. Đây là cơ hội để chúng ta tấn công nhanh vào các "khoảng trống" thị trường khi họ đang sắp xếp lại nội bộ.</p>
+                        </div>
+                        <div class="p-4 border border-stone-200 rounded-lg">
+                            <div class="flex justify-between items-center mb-2">
+                                <h4 class="font-bold text-stone-800">Tư nhân nhỏ lẻ</h4>
+                                <span class="text-xs bg-energy-100 text-energy-700 px-2 py-1 rounded">Mục tiêu M&A</span>
+                            </div>
+                            <p class="text-sm text-stone-600">Phân tán, thương hiệu yếu. Dễ dàng thâu tóm hoặc chuyển đổi thành đại lý nhượng quyền.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive SWOT -->
+            <div>
+                <h2 class="text-2xl font-bold text-corp-900 border-l-4 border-energy-500 pl-3 mb-6">4. Phân Tích SWOT</h2>
+                <div class="grid grid-cols-2 gap-4 h-full">
+                    <!-- S -->
+                    <div class="bg-blue-50 p-4 rounded-lg border border-blue-100 cursor-pointer hover:shadow-md transition-all group" onclick="toggleSwot('s')">
+                        <div class="flex items-center gap-2 mb-2">
+                            <div class="w-8 h-8 rounded-full bg-blue-200 flex items-center justify-center text-blue-800 font-bold">S</div>
+                            <h3 class="font-bold text-blue-900">Điểm Mạnh</h3>
+                        </div>
+                        <ul class="text-sm text-blue-800 space-y-1 list-disc list-inside">
+                            <li>Thương hiệu Dầu khí uy tín</li>
+                            <li>Nguồn cung ổn định</li>
+                            <li>Am hiểu thị trường lân cận</li>
+                        </ul>
+                    </div>
+
+                    <!-- W -->
+                    <div class="bg-stone-100 p-4 rounded-lg border border-stone-200 cursor-pointer hover:shadow-md transition-all group" onclick="toggleSwot('w')">
+                        <div class="flex items-center gap-2 mb-2">
+                            <div class="w-8 h-8 rounded-full bg-stone-300 flex items-center justify-center text-stone-700 font-bold">W</div>
+                            <h3 class="font-bold text-stone-700">Điểm Yếu</h3>
+                        </div>
+                        <ul class="text-sm text-stone-600 space-y-1 list-disc list-inside">
+                            <li>Người đến sau</li>
+                            <li>Mạng lưới chưa có sẵn</li>
+                            <li>Vốn đầu tư ban đầu lớn</li>
+                        </ul>
+                    </div>
+
+                    <!-- O -->
+                    <div class="bg-green-50 p-4 rounded-lg border border-green-100 cursor-pointer hover:shadow-md transition-all group col-span-2 md:col-span-1" onclick="toggleSwot('o')">
+                        <div class="flex items-center gap-2 mb-2">
+                            <div class="w-8 h-8 rounded-full bg-green-200 flex items-center justify-center text-green-800 font-bold">O</div>
+                            <h3 class="font-bold text-green-900">Cơ Hội (Chủ đạo)</h3>
+                        </div>
+                        <ul class="text-sm text-green-800 space-y-1 list-disc list-inside">
+                            <li><strong>Vốn 775 nghìn tỷ</strong> đổ vào hạ tầng</li>
+                            <li>Làn sóng FDI mới (Rạng Đông)</li>
+                            <li>Nhiều "điểm trắng" trên bản đồ mới</li>
+                        </ul>
+                    </div>
+
+                    <!-- T -->
+                    <div class="bg-red-50 p-4 rounded-lg border border-red-100 cursor-pointer hover:shadow-md transition-all group col-span-2 md:col-span-1" onclick="toggleSwot('t')">
+                        <div class="flex items-center gap-2 mb-2">
+                            <div class="w-8 h-8 rounded-full bg-red-200 flex items-center justify-center text-red-800 font-bold">T</div>
+                            <h3 class="font-bold text-red-900">Thách Thức</h3>
+                        </div>
+                        <ul class="text-sm text-red-800 space-y-1 list-disc list-inside">
+                            <li>Petrolimex siết chặt thị phần</li>
+                            <li>Giá đất tăng nhanh</li>
+                            <li>Biến động giá dầu</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 4: ROADMAP -->
+        <section id="roadmap" class="bg-white rounded-xl shadow-lg border border-stone-200 p-8">
+            <div class="mb-8 text-center">
+                <h2 class="text-2xl font-bold text-corp-900 inline-block border-b-4 border-energy-500 pb-1">5. Lộ Trình Triển Khai (Action Plan)</h2>
+                <p class="mt-2 text-stone-500">Kế hoạch chia làm 3 giai đoạn để đảm bảo dòng tiền và thị phần.</p>
+            </div>
+
+            <div class="relative pl-8 md:pl-0">
+                <!-- Vertical timeline on mobile, Horizontal on desktop logic controlled by Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
+                    
+                    <!-- Connector Line (Desktop) -->
+                    <div class="hidden md:block absolute top-6 left-0 right-0 h-1 bg-stone-200 w-full z-0"></div>
+
+                    <!-- Phase 1 -->
+                    <div class="relative z-10 group">
+                        <div class="flex flex-col items-center text-center md:text-center text-left md:items-center items-start">
+                            <div class="w-12 h-12 rounded-full bg-corp-600 text-white flex items-center justify-center font-bold text-lg mb-4 shadow-lg border-4 border-white">1</div>
+                            <h3 class="text-lg font-bold text-corp-900">Khởi Động</h3>
+                            <p class="text-xs font-bold text-stone-400 uppercase tracking-wide mb-2">0 - 3 Tháng</p>
+                            <div class="bg-stone-50 p-4 rounded-lg border border-stone-200 text-sm text-left w-full hover:border-corp-400 transition-colors">
+                                <ul class="space-y-2 list-disc list-inside text-stone-700">
+                                    <li>Xây dựng Data KCN (Rạng Đông, Hòa Xá).</li>
+                                    <li>Ký MOU với Ban QL các KCN & Hiệp hội Vận tải.</li>
+                                    <li>Khảo sát thực địa tuyến đường ven biển.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Phase 2 -->
+                    <div class="relative z-10 group">
+                        <div class="flex flex-col items-center text-center md:text-center text-left md:items-center items-start">
+                            <div class="w-12 h-12 rounded-full bg-energy-500 text-white flex items-center justify-center font-bold text-lg mb-4 shadow-lg border-4 border-white">2</div>
+                            <h3 class="text-lg font-bold text-corp-900">Mở Rộng</h3>
+                            <p class="text-xs font-bold text-stone-400 uppercase tracking-wide mb-2">4 - 12 Tháng</p>
+                            <div class="bg-stone-50 p-4 rounded-lg border border-stone-200 text-sm text-left w-full hover:border-energy-400 transition-colors">
+                                <ul class="space-y-2 list-disc list-inside text-stone-700">
+                                    <li><strong>Chốt pháp lý</strong> 02 vị trí đất chiến lược.</li>
+                                    <li>Tuyển 3-5 đại lý nhượng quyền.</li>
+                                    <li>Cung cấp nhiên liệu cho 01 dự án hạ tầng lớn.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Phase 3 -->
+                    <div class="relative z-10 group">
+                        <div class="flex flex-col items-center text-center md:text-center text-left md:items-center items-start">
+                            <div class="w-12 h-12 rounded-full bg-corp-800 text-white flex items-center justify-center font-bold text-lg mb-4 shadow-lg border-4 border-white">3</div>
+                            <h3 class="text-lg font-bold text-corp-900">Củng Cố</h3>
+                            <p class="text-xs font-bold text-stone-400 uppercase tracking-wide mb-2">13 - 24 Tháng</p>
+                            <div class="bg-stone-50 p-4 rounded-lg border border-stone-200 text-sm text-left w-full hover:border-corp-600 transition-colors">
+                                <ul class="space-y-2 list-disc list-inside text-stone-700">
+                                    <li>Khai trương 02 CHXD tự doanh quy mô lớn.</li>
+                                    <li>Mở rộng lên 10 đại lý nhượng quyền.</li>
+                                    <li>Độc quyền cung cấp cho 2 KCN.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer Recommendation -->
+        <footer class="bg-corp-900 text-white rounded-xl p-8 text-center shadow-xl">
+            <h2 class="text-2xl font-bold mb-4">Khuyến Nghị Đầu Tư</h2>
+            <p class="text-blue-100 max-w-2xl mx-auto mb-6">
+                Tập trung nguồn lực vào <strong class="text-white border-b border-energy-500">Khách hàng Công nghiệp (B2B)</strong> trong ngắn hạn để tạo dòng tiền. Đồng thời, ráo riết <strong class="text-white border-b border-energy-500">thu gom quỹ đất</strong> dọc theo Tuyến đường ven biển.
+            </p>
+            <p class="italic text-lg text-energy-400 font-serif">"Đừng đợi thị trường hình thành rồi mới đến. Hãy có mặt khi những con đường đang được vẽ trên bản đồ."</p>
+        </footer>
+
+    </main>
+
+    <!-- JavaScript Implementation -->
+    <script>
+        // --- Data Store ---
+        const kcnData = {
+            'hoa-xa': {
+                title: 'KCN Hòa Xá',
+                status: 'Trạng thái: Lấp đầy 100%',
+                clients: [
+                    'Youngone (Dệt may)',
+                    'Tasco (Cơ khí)',
+                    'TCE Vina Denim'
+                ],
+                product: 'Diesel & Xăng',
+                strategy: 'Tập trung vào các đội xe vận tải hạng nặng và máy phát điện công suất lớn của các nhà máy dệt may.'
+            },
+            'bao-minh': {
+                title: 'KCN Bảo Minh',
+                status: 'Trạng thái: Trọng điểm FDI',
+                clients: [
+                    'Sumi Wirings (Nhật Bản)',
+                    'Sunrise Smart Shirts (Hồng Kông)'
+                ],
+                product: 'Diesel (Chất lượng cao)',
+                strategy: 'Tiếp cận các doanh nghiệp FDI với yêu cầu cao về chất lượng nhiên liệu và dịch vụ chuyên nghiệp.'
+            },
+            'rang-dong': {
+                title: 'KCN Rạng Đông',
+                status: 'Trạng thái: Quy mô 2.200ha - Mới',
+                clients: [
+                    'Xielong VN (40tr USD - Khởi công 3/2025)',
+                    'Các nhà thầu xây dựng hạ tầng'
+                ],
+                product: 'Diesel (Xây dựng)',
+                strategy: 'Cung cấp nhiên liệu tại chỗ cho đại công trường xây dựng. Đây là "mỏ vàng" tiêu thụ Diesel ngay lập tức.'
+            },
+            'my-thuan': {
+                title: 'KCN Mỹ Thuận',
+                status: 'Trạng thái: Đang hoàn thiện hạ tầng',
+                clients: [
+                    'Nhà máy cơ khí',
+                    'Đơn vị thi công hạ tầng'
+                ],
+                product: 'Diesel (Thi công)',
+                strategy: 'Đấu thầu cung cấp nhiên liệu cho đơn vị thi công hạ tầng tổng thể của KCN.'
+            }
+        };
+
+        // --- Interaction Logic ---
+
+        // 1. Tab Switching
+        function switchTab(tabId) {
+            const tabs = ['industrial', 'transport'];
+            
+            tabs.forEach(t => {
+                const content = document.getElementById(`content-${t}`);
+                const btn = document.getElementById(`tab-${t}`);
+                
+                if (t === tabId) {
+                    content.classList.remove('hidden');
+                    btn.classList.add('tab-active');
+                    btn.classList.remove('tab-inactive');
+                } else {
+                    content.classList.add('hidden');
+                    btn.classList.remove('tab-active');
+                    btn.classList.add('tab-inactive');
+                }
+            });
+        }
+
+        // 2. KCN Updater
+        function updateKCN(key) {
+            const data = kcnData[key];
+            if (!data) return;
+
+            // Animate transition (simple fade effect simulation via opacity)
+            const detailContainer = document.getElementById('kcn-title').closest('.bg-white');
+            
+            document.getElementById('kcn-title').textContent = data.title;
+            document.getElementById('kcn-status').textContent = data.status;
+            document.getElementById('kcn-product').textContent = data.product;
+            document.getElementById('kcn-strategy').textContent = data.strategy;
+
+            // Update List
+            const listEl = document.getElementById('kcn-clients');
+            listEl.innerHTML = ''; // Clear
+            data.clients.forEach(client => {
+                const li = document.createElement('li');
+                li.className = 'flex items-center gap-2';
+                li.innerHTML = `<span class="w-2 h-2 rounded-full bg-corp-600"></span>${client}`;
+                listEl.appendChild(li);
+            });
+        }
+
+        // --- Chart Initialization ---
+        document.addEventListener('DOMContentLoaded', function() {
+            
+            // Chart 1: Growth Comparison
+            const ctxGrowth = document.getElementById('growthChart').getContext('2d');
+            new Chart(ctxGrowth, {
+                type: 'bar',
+                data: {
+                    labels: ['GRDP Quý I', 'Công Nghiệp - Xây Dựng', 'Đóng góp tăng trưởng', 'IIP (6 tháng)'],
+                    datasets: [{
+                        label: 'Tăng trưởng (%)',
+                        data: [11.86, 17.44, 7.31, 22.2],
+                        backgroundColor: [
+                            '#0284c7', // Blue
+                            '#f59e0b', // Amber (Industry highlight)
+                            '#e2e8f0', // Slate
+                            '#0ea5e9'  // Sky
+                        ],
+                        borderRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return context.raw + '%';
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: { borderDash: [2, 2] }
+                        }
+                    }
+                }
+            });
+
+            // Chart 2: Structure
+            const ctxStructure = document.getElementById('structureChart').getContext('2d');
+            new Chart(ctxStructure, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Công Nghiệp - Xây Dựng', 'Nông Nghiệp & Dịch Vụ'],
+                    datasets: [{
+                        data: [50, 50],
+                        backgroundColor: ['#0284c7', '#e7e5e4'],
+                        hoverOffset: 4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom' },
+                        title: {
+                            display: true,
+                            text: 'Mục Tiêu Cơ Cấu 2030'
+                        }
+                    }
+                }
+            });
+
+        });
+    </script>
+</body>
+</html>
